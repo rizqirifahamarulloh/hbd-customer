@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Made For Emiliana ❤️</title>
+    <meta name="description" content="A special birthday celebration page made with love for Emiliana">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;500;600&family=Press+Start+2P&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- URL notification bar -->
+    <!-- <div id="url-bar">madeforemiliana</div> -->
+
+    <!-- Audio control -->
+    <audio id="bg-music" loop crossorigin="anonymous">
+        <source src="hozier.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ===== SPOTIFY GLASS CARD ===== -->
+    <div id="spotify-card">
+        <div class="spotify-card-inner">
+            <div class="spotify-album-art">
+                <img id="spotify-cover-img" src="foto1.jpg" alt="Album Art">
+                <div class="spotify-album-overlay"></div>
+            </div>
+            <div class="spotify-info">
+                <div class="spotify-brand">
+                    <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    <span>Spotify</span>
+                </div>
+                <h3 class="spotify-title">From Eden</h3>
+                <p class="spotify-artist">Hozier</p>
+                <div class="spotify-visualizer">
+                    <canvas id="visualizer-canvas"></canvas>
+                </div>
+                <div class="spotify-progress">
+                    <div class="spotify-progress-bar">
+                        <div class="spotify-progress-fill" id="progress-fill"></div>
+                        <div class="spotify-progress-dot" id="progress-dot"></div>
+                    </div>
+                    <div class="spotify-time">
+                        <span id="current-time">0:00</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                </div>
+                <div class="spotify-controls">
+                    <button class="sp-ctrl-btn" id="sp-prev" title="Previous">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button class="sp-ctrl-btn sp-play-btn" id="sp-play" title="Play/Pause">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button class="sp-ctrl-btn" id="sp-next" title="Next">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 1: Word-by-word greeting on Matrix background -->
+    <section id="page-words" class="page active">
+        <canvas id="matrix-canvas"></canvas>
+        <div id="word-display">
+            <span id="big-word"></span>
+        </div>
+    </section>
+
+    <!-- PAGE 2: Cat GIF -->
+    <section id="page-cat" class="page">
+        <canvas id="stars-canvas-cat"></canvas>
+        <div class="cat-container">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExamlhaDQ5NHB5amp6Y3F6bnFiZTYyd29zc2I2MXo5c2xwdjh4OGR6cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4OBvWaPU6XgSPcYk5k/giphy.gif" alt="Happy Birthday Cat" class="cat-gif">
+            <p class="cat-text">Happy Birthday, Emiliana! 🎂</p>
+        </div>
+    </section>
+
+    <!-- PAGE 3: Starfield + Book -->
+   <section id="page-book" class="page">
+    <canvas id="stars-canvas"></canvas>
+
+    <div id="book-closed-container">
+        <div id="book-cover" class="draggable">
+            <div class="book-spine"></div>
+            <div class="book-front">
+                <div class="album-badge">Mini Photo Album</div>
+                <div class="cover-art">
+                    <div class="saturn-scene">
+                        <div class="cover-star cs1">✦</div>
+                        <div class="cover-star cs2">✧</div>
+                        <div class="cover-star cs3">✦</div>
+                        <div class="cover-star cs4">·</div>
+                        <div class="cover-star cs5">✧</div>
+                        <div class="cover-star cs6">✦</div>
+                        <div class="cover-star cs7">·</div>
+                        <div class="cover-star cs8">✧</div>
+                        <div class="cover-star cs9">✦</div>
+                        <div class="cover-star cs10">·</div>
+                        <div class="cover-star cs11">✧</div>
+                        <div class="cover-star cs12">✦</div>
+                        <div class="saturn">
+                            <div class="saturn-ring-back"></div>
+                            <div class="saturn-body">
+                                <div class="saturn-band"></div>
+                                <div class="saturn-band saturn-band-2"></div>
+                                <div class="saturn-face">
+                                    <span class="saturn-eye"></span>
+                                    <span class="saturn-eye"></span>
+                                </div>
+                                <div class="saturn-smile"></div>
+                                <div class="saturn-blush s-left-blush"></div>
+                                <div class="saturn-blush s-right-blush"></div>
+                            </div>
+                            <div class="saturn-ring-front"></div>
+                        </div>
+                        <div class="tiny-star ts1"></div>
+                        <div class="tiny-star ts2"></div>
+                        <div class="tiny-star ts3"></div>
+                        <div class="tiny-star ts4"></div>
+                        <div class="tiny-star ts5"></div>
+                    </div>
+                </div>
+                <p class="book-title">Our Memories</p>
+                <div class="cover-divider">✦ ✧ ✦</div>
+                <p class="book-subtitle">Tap to Open</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="flipbook-wrapper" style="display:none;">
+        <div id="flipbook-viewport">
+            <div id="flipbook">
+                <div class="fb-page" data-page="0">
+                    <div class="fb-face fb-front cover-front">
+                        <div class="album-badge">Mini Photo Album</div>
+                        <div class="cover-art">
+                            <div class="saturn-scene">
+                                <div class="cover-star cs1">✦</div>
+                                <div class="cover-star cs2">✧</div>
+                                <div class="cover-star cs3">✦</div>
+                                <div class="cover-star cs4">·</div>
+                                <div class="cover-star cs5">✧</div>
+                                <div class="cover-star cs6">✦</div>
+                                <div class="cover-star cs9">✦</div>
+                                <div class="cover-star cs10">·</div>
+                                <div class="cover-star cs11">✧</div>
+                                <div class="cover-star cs12">✦</div>
+                                <div class="saturn">
+                                    <div class="saturn-ring-back"></div>
+                                    <div class="saturn-body">
+                                        <div class="saturn-band"></div>
+                                        <div class="saturn-band saturn-band-2"></div>
+                                        <div class="saturn-face">
+                                            <span class="saturn-eye"></span>
+                                            <span class="saturn-eye"></span>
+                                        </div>
+                                        <div class="saturn-smile"></div>
+                                        <div class="saturn-blush s-left-blush"></div>
+                                        <div class="saturn-blush s-right-blush"></div>
+                                    </div>
+                                    <div class="saturn-ring-front"></div>
+                                </div>
+                                <div class="tiny-star ts1"></div>
+                                <div class="tiny-star ts2"></div>
+                                <div class="tiny-star ts3"></div>
+                                <div class="tiny-star ts4"></div>
+                                <div class="tiny-star ts5"></div>
+                            </div>
+                        </div>
+                        <p class="mini-cover-title">Our Memories</p>
+                        <div class="cover-divider">✦ ✧ ✦</div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner dedication-page">
+                            <p class="dedication-text">For you, with all my love...</p>
+                            <div class="dedication-flower">✿</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="1">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">
+                                <span class="ph">❤️</span>
+                                Happy Birthday Sayang
+                                <span class="ph">❤️</span>
+                            </h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto1.jpg" class="placeholder-photo">
+                                    <div class="photo-label">My Love</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto2.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Always</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">Together Forever</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto3.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Together</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto4.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Forever</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="2">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">Our Precious Moments</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto5.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Memories</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto6.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">With Love</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">✨ Beautiful Days ✨</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto7.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Sunshine</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto8.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Happiness</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="3">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">🌸 Cherished Moments 🌸</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto9.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Always</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto10.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">& Forever</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">💕 My Favorite 💕</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto11.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Precious</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto12.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Moments</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="4">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">✨ Magical Moments ✨</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto20.jpeg" class="placeholder-photo">
+                                    <div class="photo-label">Sweetest</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto17.jpeg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Ever After</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">🌻 Beautiful Smiles 🌻</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto5.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Happy Day</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto7.jpg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Brightest Star</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="5">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">💞 Endless Love 💞</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto8.jpg" class="placeholder-photo">
+                                    <div class="photo-label">With You</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto15.jpeg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">My World</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner">
+                            <h3 class="page-heading">💫 Dreamy Days 💫</h3>
+                            <div class="photo-row">
+                                <div class="photo-frame">
+                                    <img src="foto1.jpg" class="placeholder-photo">
+                                    <div class="photo-label">Lovely</div>
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="foto20.jpeg" class="placeholder-photo">
+                                    <div class="photo-heart-icon pulse-heart">❤️</div>
+                                    <div class="photo-label">Perfect Match</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="6">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner final-page">
+                            <div class="final-big-heart pulse-heart">❤️</div>
+                            <p class="final-msg">I Love You, Emiliana</p>
+                            <p class="final-sub">~ Selamanya ~</p>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back page-paper">
+                        <div class="page-inner back-page">
+                            <p class="back-text">The End ❤️</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-page" data-page="7">
+                    <div class="fb-face fb-front page-paper">
+                        <div class="page-inner back-page">
+                            <p class="back-text">✦ ✧ ✦</p>
+                        </div>
+                    </div>
+                    <div class="fb-face fb-back cover-back"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="flip-nav">
+            <button id="flip-prev" class="flip-btn" disabled>◀ Prev</button>
+            <span id="flip-indicator">Cover</span>
+            <button id="flip-next" class="flip-btn">Next ▶</button>
+        </div>
+        <p class="flip-hint">Swipe or tap arrows to flip pages</p>
+    </div>
+</section>
+
+    <!-- PAGE 4: Heart Photo Mosaic -->
+    <section id="page-heart" class="page">
+        <canvas id="stars-canvas-2"></canvas>
+        <div id="heart-glow-bg"></div>
+        <div id="heart-mosaic-container"></div>
+        <h2 id="final-text">I Love You, Emiliana ❤️</h2>
+    </section>
+
+    <!-- Floating particles overlay -->
+    <canvas id="particles-overlay"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
